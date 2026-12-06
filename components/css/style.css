@@ -1,0 +1,145 @@
+/* ============================================================================
+MEDTRACK WEB APP - RESPONSIVE MOBILE & DESKTOP NATIVE CSS
+Lokasi File: medtrack/components/css/style.css
+============================================================================ */
+
+:root {
+--brand-primary: #0D9488;
+--brand-dark: #0F766E;
+--surface-bg: #F8FAFC;
+--surface-card: #FFFFFF;
+--ink-primary: #0F172A;
+--ink-secondary: #475569;
+}
+
+*{
+box-sizing: border-box;
+-webkit-tap-highlight-color: transparent;
+}
+
+body {
+font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+background-color: var(--surface-bg);
+color: var(--ink-primary);
+margin: 0;
+padding: 0;
+min-height: 100vh;
+}
+
+/* ============================================================================
+LAYOUT RESPONSIF: MOBILE-FIRST -> DESKTOP SIDEBAR WORKSPACE
+============================================================================ */
+.app-container {
+width: 100%;
+min-height: 100vh;
+background-color: var(--surface-bg);
+display: flex;
+flex-direction: column;
+padding-bottom: 84px;
+}
+
+/* Tampilan Tablet & Desktop (>= 1024px) */
+@media (min-width: 1024px) {
+.app-container {
+padding-left: 260px;
+padding-bottom: 32px;
+}
+
+.app-main-content {
+max-width: 1120px;
+width: 100%;
+margin: 0 auto;
+}
+}
+
+/* Kartu Standar */
+.med-card {
+background-color: var(--surface-card);
+border: 1px solid #E2E8F0;
+border-radius: 16px;
+box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+/* Tombol Utama */
+.med-btn-primary {
+background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-dark) 100%);
+color: #FFFFFF;
+font-weight: 700;
+border-radius: 12px;
+min-height: 46px;
+transition: transform 0.12s ease-out, opacity 0.15s ease;
+}
+
+.med-btn-primary:active {
+transform: scale(0.98);
+}
+
+.med-btn-primary:disabled {
+background: #CBD5E1;
+cursor: not-allowed;
+}
+
+/* ============================================================================
+NAVIGASI ADAPTIF: BOTTOM BAR (HP) & SIDEBAR KIRI (DESKTOP)
+============================================================================ */
+.bottom-nav {
+position: fixed;
+bottom: 0;
+left: 0;
+width: 100%;
+height: 68px;
+background-color: #FFFFFF;
+border-top: 1px solid #E2E8F0;
+z-index: 40;
+display: flex;
+align-items: center;
+justify-content: space-around;
+}
+
+.desktop-sidebar {
+display: none;
+}
+
+@media (min-width: 1024px) {
+.bottom-nav {
+display: none; /* Sembunyikan bottom bar di desktop */
+}
+
+.desktop-sidebar {
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+position: fixed;
+top: 0;
+left: 0;
+width: 260px;
+height: 100vh;
+background-color: #FFFFFF;
+border-right: 1px solid #E2E8F0;
+padding: 24px 16px;
+z-index: 40;
+}
+}
+
+/* Floating Checkout Bar di Kasir (Adaptif HP vs Desktop) */
+.kasir-checkout-bar {
+position: fixed;
+bottom: 68px;
+left: 0;
+width: 100%;
+background-color: #FFFFFF;
+border-top: 1px solid #E2E8F0;
+z-index: 30;
+}
+
+@media (min-width: 1024px) {
+.kasir-checkout-bar {
+bottom: 0;
+left: 260px;
+width: calc(100% - 260px);
+}
+}
+
+[x-cloak] {
+display: none !important;
+}

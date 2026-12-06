@@ -1,0 +1,7 @@
+.env
+config/database.local.php
+.DS_store
+Thumbs.db
+.vscode
+.idea/
+*.log
